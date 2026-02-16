@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora de Suma</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="contenedor">
+        <h1>Calculadora Básica</h1>
+
+        <input type="number" id="numero1" placeholder="Número 1" required>
+        <input type="number" id="numero2" placeholder="Número 2" required>
+
+        <button onclick="sumar()">Sumar</button>
+
+        <h2 id="resultado"></h2>
+    </div>
+
+<script>
+function sumar() {
+    const numero1 = document.getElementById("numero1").value;
+    const numero2 = document.getElementById("numero2").value;
+
+    fetch("/sumar", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ numero1, numero2 })
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("resultado").innerText =
+            "Resultado: " + data.resultado;
+    });
+}
+</script>
+
+</body>
+</html>
